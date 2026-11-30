@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Personal",
+    "color": "#4285F4",
+    "url": "https://calendar.example.com/personal.ics"
+  },
+  {
+    "name": "Family",
+    "color": "#34A853",
+    "url": "https://calendar.example.com/family.ics"
+  }
+]

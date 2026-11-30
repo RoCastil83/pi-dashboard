@@ -1,0 +1,10 @@
+# Example backend settings
+# Replace these values for your location.
+
+PI_DASHBOARD_TIMEZONE=America/New_York
+PI_DASHBOARD_LATITUDE=40.7128
+PI_DASHBOARD_LONGITUDE=-74.0060
+
+# Exact HTTPS origin for the iPhone Remote.
+# No trailing slash.
+PI_DASHBOARD_ALLOWED_ORIGIN=https://dashboard.example.com

@@ -1,0 +1,54 @@
+.orlando-radar {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #101e2d;
+  color: #f1f5fb;
+}
+
+.orlando-radar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+}
+
+.orlando-radar-heading h2 {
+  font-size: 24px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.orlando-radar-heading span {
+  color: #afc6e4;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.orlando-radar-map {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #14263a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.orlando-radar-status {
+  color: #afc6e4;
+  font-size: 13px;
+  padding: 5px 0;
+}
+
+.orlando-radar-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  color: #afc6e4;
+  font-size: 12px;
+}

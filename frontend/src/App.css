@@ -1,0 +1,794 @@
+/* Base dashboard */
+.dashboard {
+  height: 100vh;
+  height: 100dvh;
+  padding: 10px;
+  display: grid;
+  grid-template-rows: 250fr 1000fr 630fr;
+  gap: 10px;
+  background: #07111c;
+  color: #f1f5fb;
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px;
+  min-height: 0;
+}
+
+.clock-panel {
+  width: max-content;
+  max-width: 100%;
+  padding: 16px;
+  overflow: hidden;
+}
+
+.weather-panel,
+.calendar-panel,
+.panel {
+  background: #101e2d;
+  border: 1px solid #273b50;
+  border-radius: 14px;
+  padding: 16px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.clock-panel {
+  overflow: hidden;
+  min-width: 0;
+}
+
+.date {
+  font-size: clamp(14px, 1.8vw, 22px);
+  color: #afc6e4;
+  white-space: nowrap;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.clock {
+  font-size: clamp(60px, 13.5vw, 150px);
+  font-weight: 800;
+  letter-spacing: -5px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.weather-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.placeholder-title {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.placeholder-text,
+.panel p {
+  color: #90a5ba;
+}
+
+/* Monthly calendar */
+.calendar-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.calendar-panel h1 {
+  font-size: 30px;
+  margin: 0 0 14px;
+  flex-shrink: 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-template-rows: 36px;
+  grid-auto-rows: minmax(0, 1fr);
+  flex: 1;
+  min-height: 0;
+}
+
+.weekday {
+  text-align: center;
+  color: #9eb5cf;
+  padding: 8px 0;
+  font-size: 13px;
+}
+
+.day {
+  border: 1px solid #2a3b4e;
+  padding: 7px;
+  font-size: 17px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.today {
+  background: #173d65;
+  border-color: #3986d1;
+}
+
+/* Bottom panels */
+.bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  min-height: 0;
+}
+
+.panel {
+  overflow: hidden;
+}
+
+.panel h2 {
+  font-size: 24px;
+  margin: 0 0 14px;
+}
+
+/* Landscape browser preview */
+@media (orientation: landscape) {
+  .dashboard {
+    height: 100vh;
+    grid-template-rows: 180fr 520fr 120fr;
+  }
+
+.calendar-grid {
+  grid-template-rows: 28px;
+  grid-auto-rows: minmax(0, 1fr);
+}
+  .day {
+    font-size: 15px;
+    padding: 6px;
+  }
+
+  .panel h2 {
+    font-size: 20px;
+  }
+}
+
+/* Smaller screens */
+@media (max-width: 600px) {
+  .dashboard {
+    padding: 8px;
+    gap: 8px;
+  }
+
+  .clock-panel,
+  .weather-panel,
+  .calendar-panel,
+  .panel {
+    padding: 10px;
+  }
+
+  .date {
+    font-size: 12px;
+  }
+
+  .clock {
+    font-size: clamp(32px, 8vw, 65px);
+    letter-spacing: -2px;
+  }
+
+  .calendar-panel h1 {
+    font-size: 23px;
+  }
+
+  .day {
+    font-size: 13px;
+    padding: 4px;
+  }
+
+  .panel h2 {
+    font-size: 16px;
+  }
+}
+/* Compact clock panel with visible border */
+.header {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 10px;
+}
+
+.clock-panel {
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+
+  background: #101e2d;
+  border: 1px solid #38536e;
+  border-radius: 14px;
+  padding: 16px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+/* Weather panel */
+
+.weather-panel {
+  display: block;
+  padding: 12px;
+  overflow: hidden;
+}
+
+.weather-content {
+  display: grid;
+  grid-template-columns: minmax(0, 40%) minmax(0, 60%);
+  width: 100%;
+  height: 100%;
+}
+
+.weather-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding-right: 10px;
+  border-right: 1px solid #344154;
+  min-width: 0;
+}
+
+.weather-icon {
+  font-size: 38px;
+  line-height: 1;
+}
+
+.weather-temperature {
+  font-size: clamp(26px, 3.5vw, 44px);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.weather-description {
+  font-size: 13px;
+  color: #e0e9f4;
+  text-align: center;
+}
+
+.weather-feels {
+  font-size: 11px;
+  color: #9eb5cf;
+  text-align: center;
+}
+
+.weather-right {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+  padding-left: 10px;
+}
+
+.weather-upcoming {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 4px;
+}
+
+.forecast-hour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: #afc6e4;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.forecast-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.forecast-hour strong {
+  color: #fff;
+  font-size: 19px;
+}
+
+.sun-times {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  gap: 4px;
+  padding-top: 10px;
+  border-top: 1px solid #344154;
+}
+
+.sun-time {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #c8d5e5;
+  font-size: 11px;
+  white-space: nowrap;
+}
+/* Weather readability improvements */
+
+.weather-temperature {
+  font-size: clamp(36px, 4.5vw, 58px);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.weather-icon {
+  font-size: 48px;
+}
+
+.weather-description {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.weather-feels {
+  font-size: 13px;
+}
+
+.forecast-hour {
+  font-size: 14px;
+  gap: 8px;
+}
+
+.forecast-icon {
+  font-size: 32px;
+}
+
+.forecast-hour strong {
+  font-size: 26px;
+}
+
+.sun-time {
+  font-size: 14px;
+  gap: 6px;
+}
+
+.sun-time span:first-child {
+  font-size: 22px;
+}
+/* Google Tasks panel */
+
+.tasks-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.tasks-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tasks-heading h2 {
+  margin: 0 0 14px;
+}
+
+.tasks-count {
+  color: #9eb5cf;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tasks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #182b3d;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.task-circle {
+  width: 17px;
+  height: 17px;
+  border: 2px solid #8cb7f5;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.task-details {
+  min-width: 0;
+}
+
+.task-title {
+  color: #f1f5fb;
+  font-size: 16px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.task-due {
+  color: #9eb5cf;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.tasks-warning {
+  color: #f0bd79;
+  font-size: 12px;
+}
+/* Today's Agenda */
+
+.agenda-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.agenda-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  min-height: 0;
+  flex: 1;
+}
+
+.agenda-event {
+  display: flex;
+  gap: 10px;
+  background: #182b3d;
+  border-radius: 8px;
+  padding: 10px;
+}
+
+.agenda-color {
+  width: 5px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+.agenda-details {
+  min-width: 0;
+}
+
+.agenda-title {
+  color: #f1f5fb;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.agenda-meta {
+  color: #9eb5cf;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.calendar-warning {
+  color: #f0bd79;
+  font-size: 12px;
+}
+/* Larger current weather display */
+
+.weather-temperature {
+  font-size: clamp(48px, 6.5vw, 88px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.weather-description,
+.weather-feels {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 500;
+  text-align: center;
+}
+
+.weather-description {
+  color: #e0e9f4;
+}
+
+.weather-feels {
+  color: #afc6e4;
+}
+
+.weather-main {
+  gap: 8px;
+  min-width: 0;
+}
+/* Current weather icon only */
+
+.weather-main .weather-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.weather-main .weather-icon svg {
+  width: 68px;
+  height: 68px;
+  stroke-width: 1.8;
+}
+
+.weather-content {
+  grid-template-columns: minmax(0, 44%) minmax(0, 56%);
+}
+
+.weather-main {
+  padding-right: 6px;
+}
+
+.weather-right {
+  padding-left: 6px;
+}
+/* Weather: three horizontal detail rows */
+
+.weather-right.weather-right-rows {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  min-height: 0;
+  padding-left: 8px;
+}
+
+.weather-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 5px 2px;
+}
+
+.weather-detail-row + .weather-detail-row {
+  border-top: 1px solid #344154;
+}
+
+.weather-row-label {
+  color: #afc6e4;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tomorrow-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tomorrow-icon,
+.hourly-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.tomorrow-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.tomorrow-high,
+.tomorrow-low {
+  font-size: 20px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tomorrow-high {
+  color: #f29c77;
+}
+
+.tomorrow-low {
+  color: #8cb7f5;
+}
+
+.hourly-row,
+.sun-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hourly-item,
+.sun-inline {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.hourly-time {
+  color: #afc6e4;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.hourly-icon svg {
+  width: 25px;
+  height: 25px;
+}
+
+.hourly-temperature {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sun-inline {
+  color: #c8d5e5;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.sun-inline svg {
+  flex-shrink: 0;
+}
+/* Weather panel alignment and consistent typography */
+
+/* Align Tomorrow content across the top row */
+.tomorrow-row {
+  justify-content: space-evenly;
+  gap: 12px;
+}
+
+.weather-row-label {
+  font-size: 19px;
+  font-weight: 700;
+  color: #e0e9f4;
+  white-space: nowrap;
+}
+
+/* Consistent numeric typography across all three rows */
+.tomorrow-high,
+.tomorrow-low,
+.hourly-time,
+.hourly-temperature,
+.sun-inline {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Keep the hourly values aligned */
+.hourly-item {
+  justify-content: center;
+  gap: 7px;
+}
+
+/* Sunrise and sunset icons beside their times */
+.sun-inline {
+  justify-content: center;
+  gap: 8px;
+}
+
+/* Maintain equal spacing in the bottom row */
+.sun-row {
+  align-items: center;
+}
+/* Calendar event appearance */
+
+.calendar-event {
+  border-radius: 7px;
+  margin-left: 8px;
+  margin-right: 4px;
+  padding: 4px 6px;
+  box-sizing: border-box;
+}
+
+/* Calendar event readability and width */
+
+.calendar-event {
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.2;
+
+  border-radius: 5px;
+
+  margin-left: 1px;
+  margin-right: 1px;
+
+  padding: 5px 5px;
+  box-sizing: border-box;
+}
+/* ==========================================
+   THREE-PANEL HEADER
+   Left: Weather details
+   Center: Current temperature
+   Right: Clock
+   Existing font and icon sizes preserved
+   ========================================== */
+
+.header {
+  display: grid;
+grid-template-columns: minmax(0, 33fr) minmax(0, 24fr) minmax(0, 43fr);
+  gap: 10px;
+}
+
+/* Right panel: clock and date */
+.clock-panel {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* Let the two existing weather sections
+   become independent grid panels */
+.weather-panel,
+.weather-content {
+  display: contents;
+}
+
+/* Left panel: forecast and weather details */
+.weather-right.weather-right-rows {
+  grid-column: 1;
+  grid-row: 1;
+
+  background: #101e2d;
+  border: 1px solid #273b50;
+  border-radius: 14px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+/* Center panel: current temperature */
+.weather-main {
+  grid-column: 2;
+  grid-row: 1;
+
+  background: #101e2d;
+  border: 1px solid #273b50;
+  border-radius: 14px;
+  padding: 12px;
+  box-sizing: border-box;
+}
+
+/* Clock panel: balanced typography and spacing */
+
+.clock-panel {
+  padding-left: 16px;
+  padding-right: 24px;
+}
+
+.clock-panel .date {
+  font-size: clamp(18px, 2.6vw, 32px);
+  font-weight: 700;
+}
+
+.clock-panel .clock {
+  font-size: clamp(60px, 15.5vw, 170px);
+}
+/* ==========================================
+   Permanent Orlando Rain Radar
+   Bottom-left in Normal and Guest Mode
+   ========================================== */
+
+.radar-panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 0;
+}

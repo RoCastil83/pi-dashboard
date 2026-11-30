@@ -1,0 +1,54 @@
+# Credentials and private configuration
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*.pfx
+*secret*
+*token*
+*credential*
+
+# Personal dashboard configuration
+/config/*
+!/config/*.example
+!/config/.gitkeep
+
+# Backup and temporary files
+*.backup
+*.bak
+*.before-*
+*.oauth-backup
+*.WORKING-*
+*.log
+*.sqlite
+*.sqlite3
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / React
+node_modules/
+frontend/node_modules/
+frontend/dist/
+dist/
+
+# Browser profiles
+.config/
+chromium/
+Crash Reports/
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Safe configuration examples
+!.env.example
+!frontend/.env.example

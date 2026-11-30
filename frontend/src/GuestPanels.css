@@ -1,0 +1,52 @@
+.guest-main-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.guest-column {
+  background: #192b3f;
+  border-radius: 12px;
+  padding: 20px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.guest-column h2 {
+  margin: 0 0 16px;
+  font-size: 26px;
+}
+
+.guest-content {
+  font-size: 21px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-y: auto;
+  max-height: 100%;
+}
+
+.guest-bottom .panel {
+  overflow: hidden;
+}
+
+.guest-info-panel,
+.guest-alexa-panel {
+  min-width: 0;
+}
+
+.guest-bottom .guest-content {
+  font-size: 19px;
+}
+.guest-cat-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.guest-icon-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

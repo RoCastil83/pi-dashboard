@@ -1,0 +1,16 @@
+# Example HTTPS reverse proxy for the Pi Dashboard.
+#
+# Replace dashboard.example.com with your hostname.
+# Point the hostname to your Raspberry Pi.
+#
+# IMPORTANT:
+# FastAPI must listen on 127.0.0.1:8000, NOT 0.0.0.0:8000.
+# Do not expose port 8000 through your router or firewall.
+
+dashboard.example.com {
+	# Private calendar and Todoist data must not be
+	# accessible through the HTTPS reverse proxy.
+	@private_data path /api/calendar /api/calendar/* /api/todoist /api/todoist/* /api/guest/display /api/guest/display/*
+	handle @private_data {
+		respond "Forbidden" 403
+	}
