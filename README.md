@@ -2,6 +2,13 @@
 
 A portrait-oriented smart-home dashboard built with React, TypeScript, FastAPI, and Chromium.
 
+
+## Dashboard Preview
+
+| Normal Mode | Guest Mode |
+| :---: | :---: |
+| ![Normal Mode](screenshots/normal-mode.png) | ![Guest Mode](screenshots/guest-mode.png) |
+
 ## Features
 
 - Current weather and forecast using Open-Meteo
